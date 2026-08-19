@@ -1,0 +1,21 @@
+#cesiumContainer {
+  max-width: 75%;
+  margin-inline: auto;
+  height: 100vh;
+}
+
+.country-info {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  width: 300px;
+
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+
+  padding: 15px;
+  border-radius: 10px;
+
+  z-index: 100;
+}

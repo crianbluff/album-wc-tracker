@@ -1,0 +1,8 @@
+<div id="cesiumContainer"></div>
+
+<div class="country-info" *ngIf="selectedCountry">
+  <h2>{{ selectedCountry.name }}</h2>
+  <p><b>Capital:</b> {{ selectedCountry.capital }}</p>
+  <p><b>Población:</b> {{ selectedCountry.population }}</p>
+  <p><b>Región:</b> {{ selectedCountry.region }}</p>
+</div>
