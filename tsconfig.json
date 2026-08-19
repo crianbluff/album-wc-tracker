@@ -3,6 +3,32 @@
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
+    "paths": {
+      // global
+      "@config/*": ["src/app/config/*"],
+      "@utils/*": ["src/app/helpers/utils/*"],
+      "@env/*": ["src/environments/*"],
+
+      // important
+      "@core/*": ["src/app/core/*"],
+      "@services/*": ["src/app/services/*"],
+      "@interfaces/*": ["src/app/interfaces/*"],
+      "@models/*": ["src/app/models/*"],
+      "@sh/*": ["src/app/shared/*"],
+
+      // shared
+      "@sh-services/*": ["src/app/shared/services/*"],
+      "@sh-pipes/*": ["src/app/shared/pipes/*"],
+      "@sh-directives/*": ["src/app/shared/directives/*"],
+
+      // album
+      "@album-s/*": ["src/app/pages/album/services/*"],
+      "@album-c/*": ["src/app/pages/album/components/*"],
+      "@album-sp/*": ["src/app/pages/album/subpages/*"],
+
+      // pages
+      "@album/*": ["src/app/pages/album/*"],
+    },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
