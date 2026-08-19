@@ -1,0 +1,266 @@
+/* =====================================================
+   VARIABLES — globales, heredadas por todos los hijos
+===================================================== */
+:host {
+  /* base */
+  --color-base-border: #08839c;
+  --color-base-filled: #000000;
+
+  /* normal */
+  --color-normal-border: #ffffff;
+
+  /* logo */
+  --color-logo-border: gold;
+  --color-logo-filled: rgb(42, 30, 2);
+  --color-logo-glow: gold;
+
+  /* goalkeeper */
+  --color-gk-border: #ffffff;
+  --color-gk-filled: #000000;
+  --color-gk-glow: #ffffff;
+
+  /* team */
+  --color-team-border: cyan;
+  --color-team-filled: rgb(5, 43, 43);
+  --color-team-glow: cyan;
+
+  /* captain */
+  --color-cap-border: #770303;
+  --color-cap-filled: #000000;
+  --color-cap-glow: #ff0000;
+
+  /* forward */
+  --color-fwd-border: #ffffff;
+  --color-fwd-filled: #000000;
+  --color-fwd-glow: #ffffff;
+
+  /* defenser */
+  --color-def-border: #ffffff;
+  --color-def-filled: #000000;
+  --color-def-glow: #ffffff;
+
+  /* midfielder */
+  --color-mid-border: #ffffff;
+  --color-mid-filled: #000000;
+  --color-mid-glow: #ffffff;
+
+  /* legend */
+  --color-legend-border: #961bbf;
+  --color-legend-filled: #2b002d;
+  --color-legend-glow: #ff048e;
+
+  /* coca cola */
+  --color-coca-border: #ff1744;
+  --color-coca-filled: #3d0008;
+  --color-coca-glow: #ff1744;
+
+  /* fwc */
+  --color-fwc-border: #ffd740;
+  --color-fwc-filled: #2d2500;
+  --color-fwc-glow: #ffd740;
+
+  /* duplicate */
+  --duplicate-brightness: 1.2;
+
+  /* grupos */
+  --group-a: var(--country-bra);
+  --group-b: var(--country-can);
+  --group-c: #ffffff;
+  --group-d: var(--country-cod);
+  --group-e: #ffffff;
+  --group-f: #ffffff;
+  --group-g: #ffffff;
+  --group-h: #ffffff;
+  --group-i: #ffffff;
+  --group-j: #ffffff;
+  --group-k: #ffffff;
+  --group-l: #ffffff;
+
+  /* países */
+
+  /* Grupo A */
+  --country-mex: #006847;
+  --country-rsa: #007a4d;
+  --country-kor: #cd2e3a;
+  --country-cze: #d7141a;
+
+  /* Grupo B */
+  --country-can: #ff0000;
+  --country-bih: #002395;
+  --country-qat: #8d1b3d;
+  --country-sui: #ff0000;
+
+  /* Grupo C */
+  --country-bra: #009c3b;
+  --country-mar: #c1272d;
+  --country-hai: #00209f;
+  --country-sco: #005eb8;
+
+  /* Grupo D */
+  --country-usa: #3c3b6e;
+  --country-par: #d52b1e;
+  --country-aus: #00008b;
+  --country-tur: #e30a17;
+
+  /* Grupo E */
+  --country-ger: #000000;
+  --country-cuw: #002b7f;
+  --country-civ: #f77f00;
+  --country-ecu: #ffd100;
+
+  /* Grupo F */
+  --country-ned: #ae1c28;
+  --country-jpn: #bc002d;
+  --country-swe: #006aa7;
+  --country-tun: #e70013;
+
+  /* Grupo G */
+  --country-bel: #000000;
+  --country-egy: #ce1126;
+  --country-irn: #239f40;
+  --country-nzl: #00247d;
+
+  /* Grupo H */
+  --country-esp: #c60b1e;
+  --country-cpv: #003893;
+  --country-ksa: #006c35;
+  --country-uru: #5aaaa7;
+
+  /* Grupo I */
+  --country-fra: #002395;
+  --country-sen: #00853f;
+  --country-irq: #ce1126;
+  --country-nor: #ef2b2d;
+
+  /* Grupo J */
+  --country-arg: #74acdf;
+  --country-alg: #006233;
+  --country-aut: #ed2939;
+  --country-jor: #007a3d;
+
+  /* Grupo K */
+  --country-por: #006600;
+  --country-cod: #007fff;
+  --country-uzb: #1eb53a;
+  --country-col: #fcd116;
+
+  /* Grupo L */
+  --country-eng: #cf142b;
+  --country-cro: #ff0000;
+  --country-gha: #006b3f;
+  --country-pan: #db151b;
+}
+
+.item:not(:last-child)::after {
+  content: ', ';
+}
+
+/* =====================================================
+  ALBUM
+===================================================== */
+.title-album {
+  color: #ffffff;
+  font-size: 2rem;
+}
+
+.percentage-album {
+  color: #fff;
+  display: flex;
+  font-size: 2rem;
+  justify-content: space-between;
+  margin-block: 2rem;
+  padding-inline: 2rem;
+}
+
+.lime {
+  color: lime;
+}
+
+.album {
+  padding: 2rem;
+  display: grid;
+  max-width: 95%;
+  margin: 2rem auto 10rem auto;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* =====================================================
+  TOTAL PROGRESS
+===================================================== */
+.album__total-progress {
+  background-color: black;
+  grid-column: 1 / -1;
+  display: flex;
+  text-align: center;
+  gap: 1rem;
+  padding: 1rem;
+  flex-direction: column;
+  font-family: 'Orbitron', 'Montserrat', sans-serif;
+  margin: 1.5rem auto;
+  box-shadow:
+    0 0 5px 1px #000000 inset,
+    0 0 0 1px #ffffff;
+  border-radius: 8px;
+  /* position: sticky; */
+  top: 1rem;
+  width: 100%;
+  z-index: 1;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: rgb(24, 54, 82);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: lime;
+  border-radius: 999px;
+  transition: width 0.3s ease-in-out;
+}
+
+.ctn-btns-clipboard {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+
+  & > button {
+    background-color: #0e2737;
+    color: #fff;
+    font-family: 'Montserrat', 'Roboto', sans-serif;
+    transition:
+      filter 0.4s ease-in-out,
+      opacity 0.4s ease-in-out;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+  }
+}
+
+/* =====================================================
+  RESPONSIVE
+===================================================== */
+@media (max-width: 500px) {
+  .album {
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .album__total-progress {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+  }
+}

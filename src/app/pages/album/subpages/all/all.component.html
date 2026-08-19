@@ -1,0 +1,56 @@
+<div class="album">
+  <!-- PROGRESO TOTAL -->
+  <div class="album__total-progress" *ngIf="totalProgress$ | async as total">
+    <span class="title-album">Álbum Completo</span>
+
+    <section>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" [style.width.%]="total.percent"></div>
+      </div>
+
+      <div class="percentage-album">
+        <span *ngIf="total.total - total.filled !== 0">
+          Faltan:
+          <span class="danger">{{ total.total - total.filled }}</span>
+        </span>
+
+        <span>
+          {{ total.filled }} / {{ total.total }} (<span class="lime">{{ total.percent }}%</span>)
+        </span>
+      </div>
+
+      <div class="ctn-btns-clipboard">
+        <button copyClipboard [showBtn]="false" [txt]="ownedString" (click)="onCopyOwned()">📋 Resumen ✅</button>
+
+        <button
+          (click)="onCopyMissingAndDuplicates()"
+          copyClipboard
+          [showBtn]="false"
+          [txt]="missingAndDuplicatesString"
+        >
+          📋 Faltantes & Repetidos ❌📌
+        </button>
+
+        <button
+          copyClipboard
+          [showBtn]="false"
+          [txt]="specialMissingAndDuplicatesString"
+          (click)="onCopySpecialMissingAndDuplicates()"
+        >
+          📋 Especiales Faltantes & Repetidos ⭐
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- GRUPOS -->
+  <ng-container *ngIf="groupViews$ | async as groupViews">
+    <group-details
+      *ngFor="let group of groupViews; trackBy: trackByGroupId"
+      [group]="group"
+      (addSticker)="onAddSticker($event)"
+      (removeSticker)="onRemoveSticker($event)"
+      (longPressRemove)="onRemoveSticker($event, true)"
+    ></group-details>
+  </ng-container>
+</div>
