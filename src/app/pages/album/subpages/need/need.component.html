@@ -1,0 +1,41 @@
+<h1 *ngIf="!groupViews.length" class="white txt-center">🎉 ¡No te falta ninguna lámina!</h1>
+
+<div class="album">
+  <div class="album__total-progress" *ngIf="groupViews.length">
+    <ng-container *ngIf="totalProgress$ | async as total">
+      <span class="title-album">❌ Me Faltan</span>
+
+      <section>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" [style.width.%]="total.percent"></div>
+        </div>
+
+        <div class="percentage-album">
+          <span>
+            Faltan:
+            <span class="danger">{{ total.total - total.filled }}</span>
+          </span>
+
+          <span>
+            {{ total.filled }} / {{ total.total }} (<span class="lime">{{ total.percent }}%</span>)
+          </span>
+        </div>
+
+        <div class="ctn-btns-clipboard">
+          <button (click)="onCopyMissing()" copyClipboard [showBtn]="false" [txt]="missingString">
+            📋 Faltantes ❌
+          </button>
+        </div>
+      </section>
+    </ng-container>
+  </div>
+
+  <group-details
+    *ngFor="let group of groupViews; trackBy: trackByGroupId"
+    [group]="group"
+    (addSticker)="onAddSticker($event)"
+    (removeSticker)="onRemoveSticker($event)"
+    (longPressRemove)="onRemoveSticker($event, true)"
+  >
+  </group-details>
+</div>

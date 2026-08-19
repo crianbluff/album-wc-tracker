@@ -1,0 +1,228 @@
+:host {
+  display: contents;
+}
+
+.slot {
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  border: 3px var(--color-base-border) dashed;
+  filter: brightness(0.5);
+  border-radius: 20%;
+  position: relative;
+  background: transparent;
+  user-select: none;
+  color: #fff;
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    filter 0.2s ease-in-out,
+    border-width 0.2s ease-in-out,
+    opacity 0.3s ease-in-out,
+    scale 0.2s ease-in-out;
+
+  @media (hover: hover) {
+    &:not(.slot--filled):hover {
+      border-width: 0.6rem;
+      filter: brightness(1);
+    }
+  }
+}
+
+.slot:active {
+  scale: 1.2;
+}
+
+.slot__index {
+  align-content: center;
+  font-size: 1.25rem;
+  text-align: center;
+  font-family: 'Orbitron', 'Montserrat', sans-serif;
+  inset: 0;
+  position: absolute;
+}
+
+.slot__qty {
+  align-content: center;
+  font-family: 'Orbitron', 'Montserrat', sans-serif;
+  background-color: #ffffff;
+  border-radius: 100%;
+  color: #000000;
+  text-shadow: 0 0 1px #000;
+  font-size: 1rem;
+  font-weight: 600;
+  height: 1.75rem;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  user-select: none;
+  top: 0;
+  transform: translate(50%, -50%);
+  width: 1.75rem;
+}
+
+.slot--fwc {
+  & .slot__qty {
+    background-color: color-mix(in srgb, var(--color-fwc-border) 100%, black 90%);
+    filter: brightness(0.8);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    color: #fff;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.slot--coca_cola {
+  & .slot__qty {
+    background-color: color-mix(in srgb, var(--color-coca-border) 100%, black 90%);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter: brightness(0.8);
+    color: #fff;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* =====================================================
+  SLOT STATES
+===================================================== */
+.slot--filled {
+  background-color: var(--color-base-filled);
+  border-color: #ffffff;
+  border-style: solid;
+  filter: brightness(1);
+
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(2);
+    }
+  }
+}
+
+.slot--duplicate {
+  border-color: #b5c600;
+  border-style: solid;
+  filter: brightness(var(--duplicate-brightness));
+}
+
+/* =====================================================
+   SLOT TYPES — jugadores
+===================================================== */
+.slot--normal {
+  border-color: var(--color-normal-border);
+}
+
+.slot--normal.slot--filled {
+  border-color: #ffffff;
+  background-color: var(--color-base-filled);
+}
+
+.slot--goalkeeper {
+  border-color: var(--color-gk-border);
+}
+
+.slot--goalkeeper.slot--filled {
+  border-color: var(--color-gk-border);
+  background-color: var(--color-gk-filled);
+  box-shadow: 0 0 2px 1px var(--color-gk-glow);
+}
+
+.slot--defenser {
+  border-color: var(--color-def-border);
+}
+
+.slot--defenser.slot--filled {
+  border-color: var(--color-def-border);
+  background-color: var(--color-def-filled);
+  box-shadow: 0 0 2px 1px var(--color-def-glow);
+}
+
+.slot--midfielder {
+  border-color: var(--color-mid-border);
+}
+
+.slot--midfielder.slot--filled {
+  border-color: var(--color-mid-border);
+  background-color: var(--color-mid-filled);
+  box-shadow: 0 0 2px 1px var(--color-mid-glow);
+}
+
+.slot--forward {
+  border-color: var(--color-fwd-border);
+}
+
+.slot--forward.slot--filled {
+  border-color: var(--color-fwd-border);
+  background-color: var(--color-fwd-filled);
+  box-shadow: 0 0 2px 1px var(--color-fwd-glow);
+}
+
+.slot--captain {
+  border-color: var(--color-cap-border);
+}
+
+.slot--captain.slot--filled {
+  border-color: var(--color-cap-border);
+  background-color: var(--color-cap-filled);
+  box-shadow: 0 0 2px 1px var(--color-cap-glow);
+}
+
+/* =====================================================
+   SLOT TYPES — especiales de país
+===================================================== */
+.slot--logo {
+  border-color: var(--color-logo-border);
+  border-width: 4px;
+  filter: brightness(var(--duplicate-brightness));
+}
+
+.slot--logo.slot--filled {
+  border-color: var(--color-logo-border);
+  background-color: var(--color-logo-filled);
+  box-shadow: 0 0 4px 2px var(--color-logo-glow);
+}
+
+.slot--team {
+  border-color: var(--color-team-border);
+  filter: brightness(var(--duplicate-brightness));
+  border-width: 4px;
+}
+
+.slot--team.slot--filled {
+  border-color: var(--color-team-border);
+  background-color: var(--color-team-filled);
+  box-shadow: 0 0 4px 2px var(--color-team-glow);
+}
+
+.slot--legend {
+  border-color: var(--color-legend-border);
+  filter: brightness(var(--duplicate-brightness));
+}
+
+.slot--legend.slot--filled {
+  border-color: var(--color-legend-border);
+  background-color: var(--color-legend-filled);
+  box-shadow: 0 0 4px 2px var(--color-legend-glow);
+}
+/* =====================================================
+   SLOT TYPES — colecciones especiales
+===================================================== */
+.slot--coca_cola {
+  border-color: var(--color-coca-border);
+}
+
+.slot--coca_cola.slot--filled {
+  border-color: var(--color-coca-border);
+  background-color: var(--color-coca-filled);
+  box-shadow: 0 0 4px 2px var(--color-coca-glow);
+}
+
+.slot--fwc {
+  border-color: var(--color-fwc-border);
+}
+
+.slot--fwc.slot--filled {
+  border-color: var(--color-fwc-border);
+  background-color: var(--color-fwc-filled);
+  box-shadow: 0 0 8px 2px var(--color-fwc-glow);
+}

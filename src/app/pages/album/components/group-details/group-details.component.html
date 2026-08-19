@@ -1,0 +1,40 @@
+<!-- group-details.component.html -->
+<details class="group group--{{ group.kind }} group--{{ group.id | lowercase }}" open>
+  <summary class="group__summary">
+    <span
+      class="group__label"
+      [routerLink]="
+        group.kind === 'fwc' || group.kind === 'coca_cola' ? ['/album/country', group.id.toLowerCase()] : null
+      "
+    >
+      {{ group.label }}
+    </span>
+    <progress-badge *ngIf="showProgress" [progress]="group.progress"></progress-badge>
+  </summary>
+
+  <div class="group__body" [ngClass]="{ special: group.kind === 'fwc' || group.kind === 'coca_cola' }">
+    <ng-container *ngIf="group.kind === 'fwc' || group.kind === 'coca_cola'">
+      <slot-grid
+        [slots]="group.slots!"
+        [collectionId]="group.id"
+        [slotTypePrefix]="group.kind"
+        (addSticker)="addSticker.emit($event)"
+        (removeSticker)="removeSticker.emit($event)"
+        (longPressRemove)="longPressRemove.emit($event)"
+      >
+      </slot-grid>
+    </ng-container>
+
+    <ng-container *ngIf="group.kind === 'country'">
+      <country-details
+        *ngFor="let country of group.countries; trackBy: trackByCountryId"
+        [showProgress]="showProgress"
+        [country]="country"
+        (addSticker)="addSticker.emit($event)"
+        (removeSticker)="removeSticker.emit($event)"
+        (longPressRemove)="longPressRemove.emit($event)"
+      >
+      </country-details>
+    </ng-container>
+  </div>
+</details>

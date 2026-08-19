@@ -1,0 +1,20 @@
+<!-- country-details.component.html -->
+<details class="country country--{{ country.id | lowercase }}" open>
+  <summary class="country__summary">
+    <span [class]="country.id | flagmoji"></span>
+
+    <span class="country__name" [routerLink]="['/album/country', country.id.toLowerCase()]">
+      {{ country.name }}({{ country.id }})
+    </span>
+    <progress-badge *ngIf="showProgress" [progress]="country.progress"></progress-badge>
+  </summary>
+
+  <slot-grid
+    [slots]="country.slots"
+    [collectionId]="country.id"
+    (addSticker)="addSticker.emit($event)"
+    (removeSticker)="removeSticker.emit($event)"
+    (longPressRemove)="longPressRemove.emit($event)"
+  >
+  </slot-grid>
+</details>

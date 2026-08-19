@@ -1,0 +1,27 @@
+<h1 *ngIf="!groupViews.length" class="white txt-center">😐 ¡No tienes stickers repetidos!</h1>
+
+<div class="album">
+  <div class="album__total-progress" *ngIf="groupViews.length">
+    <span class="title-album">📌 Mis Repetidos</span>
+
+    <section>
+      <span class="percentage-album lime"> Total Repetidas: {{ totalDuplicates }} </span>
+
+      <div class="ctn-btns-clipboard">
+        <button (click)="onCopyDuplicates()" copyClipboard [showBtn]="false" [txt]="duplicatesString">
+          📋 Repetidos 📌
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <group-details
+    *ngFor="let group of groupViews; trackBy: trackByGroupId"
+    [showProgress]="false"
+    [group]="group"
+    (addSticker)="onAddSticker($event)"
+    (removeSticker)="onRemoveSticker($event)"
+    (longPressRemove)="onRemoveSticker($event, true)"
+  >
+  </group-details>
+</div>

@@ -1,0 +1,237 @@
+:host {
+  display: contents;
+}
+
+.group {
+  grid-column: 1 / -1;
+}
+
+.group__summary {
+  display: flex;
+  align-items: center;
+  color: silver;
+  font-size: 1.75rem;
+  margin-block: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.group__summary:hover {
+  color: #a9a9d2;
+}
+
+.group__summary::before {
+  content: '▶';
+  font-size: 0.85rem;
+  margin-right: 0.75rem;
+  transition: transform 0.2s ease;
+  color: var(--color-base-border);
+}
+
+details[open] > .group__summary::before {
+  transform: rotate(90deg);
+}
+
+.group__label {
+  text-transform: uppercase;
+  font-family: 'Montserrat', 'Roboto', sans-serif;
+  font-weight: 700;
+}
+
+.group--country > .group__summary {
+  border-left: 4px solid var(--color-base-border);
+  padding-left: 0.75rem;
+}
+.group--coca_cola > .group__summary {
+  border-left: 4px solid var(--color-coca-border);
+  padding-left: 0.75rem;
+}
+.group--fwc > .group__summary {
+  border-left: 4px solid var(--color-fwc-border);
+  padding-left: 0.75rem;
+}
+
+.group--a > .group__summary {
+  border-left-color: var(--group-a);
+  color: var(--group-a);
+}
+.group--a > .group__summary::before {
+  color: var(--group-a);
+}
+
+.group--b > .group__summary {
+  border-left-color: var(--group-b);
+  color: var(--group-b);
+}
+.group--b > .group__summary::before {
+  color: var(--group-b);
+}
+
+.group--c > .group__summary {
+  border-left-color: var(--group-c);
+  color: var(--group-c);
+}
+.group--c > .group__summary::before {
+  color: var(--group-c);
+}
+
+.group--d > .group__summary {
+  border-left-color: var(--group-d);
+  color: var(--group-d);
+}
+.group--d > .group__summary::before {
+  color: var(--group-d);
+}
+
+.group--e > .group__summary {
+  border-left-color: var(--group-e);
+  color: var(--group-e);
+}
+.group--e > .group__summary::before {
+  color: var(--group-e);
+}
+
+.group--f > .group__summary {
+  border-left-color: var(--group-f);
+  color: var(--group-f);
+}
+.group--f > .group__summary::before {
+  color: var(--group-f);
+}
+
+.group--g > .group__summary {
+  border-left-color: var(--group-g);
+  color: var(--group-g);
+}
+.group--g > .group__summary::before {
+  color: var(--group-g);
+}
+
+.group--h > .group__summary {
+  border-left-color: var(--group-h);
+  color: var(--group-h);
+}
+.group--h > .group__summary::before {
+  color: var(--group-h);
+}
+
+.group--i > .group__summary {
+  border-left-color: var(--group-i);
+  color: var(--group-i);
+}
+.group--i > .group__summary::before {
+  color: var(--group-i);
+}
+
+.group--j > .group__summary {
+  border-left-color: var(--group-j);
+  color: var(--group-j);
+}
+.group--j > .group__summary::before {
+  color: var(--group-j);
+}
+
+.group--k > .group__summary {
+  border-left-color: var(--group-k);
+  color: var(--group-k);
+}
+.group--k > .group__summary::before {
+  color: var(--group-k);
+}
+
+.group--l > .group__summary {
+  border-left-color: var(--group-l);
+  color: var(--group-l);
+}
+.group--l > .group__summary::before {
+  color: var(--group-l);
+}
+
+.group--coca_cola > .group__summary {
+  border-left-color: var(--color-coca-border);
+  color: var(--color-coca-border);
+}
+.group--coca_cola > .group__summary::before {
+  color: var(--color-coca-border);
+}
+
+.group--fwc > .group__summary {
+  border-left-color: var(--color-fwc-border);
+  color: var(--color-fwc-border);
+}
+.group--fwc > .group__summary::before {
+  color: var(--color-fwc-border);
+}
+
+.group--fwc > .group__summary {
+  border-left-color: var(--color-fwc-border);
+  color: var(--color-fwc-border);
+}
+.group--coca_cola > .group__summary::before {
+  color: var(--color-coca-border);
+}
+
+.group__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+  gap: 1.5rem;
+
+  &.special {
+    grid-template-columns: 1fr;
+
+    & .slots {
+      grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    }
+  }
+}
+
+.group--fwc .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--color-fwc-border);
+}
+.group--coca_cola .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--color-coca-border);
+}
+.group--a .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-a);
+}
+.group--b .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-b);
+}
+.group--c .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-c);
+}
+.group--d .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-d);
+}
+.group--e .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-e);
+}
+.group--f .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-f);
+}
+.group--g .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-g);
+}
+.group--h .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-h);
+}
+.group--i .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-i);
+}
+.group--j .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-j);
+}
+.group--k .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-k);
+}
+.group--l .group__summary + .group__body ::ng-deep slot-grid {
+  border-color: var(--group-l);
+}
+
+@media (max-width: 450px) {
+  .group__body {
+    grid-template-columns: 1fr;
+  }
+}

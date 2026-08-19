@@ -1,0 +1,13 @@
+<!-- slot-grid.component.html -->
+<div class="slots">
+  <slot-btn
+    *ngFor="let slot of slots; trackBy: trackByIndex"
+    [slot]="slot"
+    [collectionId]="collectionId"
+    [slotClass]="getSlotClass(slot)"
+    (addSticker)="addSticker.emit($event)"
+    (removeSticker)="removeSticker.emit($event)"
+    (longPressRemove)="longPressRemove.emit($event)"
+  >
+  </slot-btn>
+</div>

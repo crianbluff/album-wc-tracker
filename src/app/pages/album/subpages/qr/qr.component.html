@@ -1,0 +1,61 @@
+<div class="qr-page">
+  <!-- QR PROPIO -->
+  <section class="qr-section">
+    <h2>Mi QR</h2>
+    <img *ngIf="qrDataUrl" [src]="qrDataUrl" alt="Mi QR" class="qr-img" />
+  </section>
+
+  <!-- ESCANEAR -->
+  <section class="qr-section" *ngIf="!showTrade && !tradeQrUrl">
+    <h2>Escanear QR</h2>
+    <div class="scan-btns">
+      <button (click)="startCamera()" [disabled]="scanning">📷 Cámara</button>
+      <label class="btn-file">
+        🖼️ Imagen
+        <input type="file" accept="image/*" (change)="onFileChange($event)" hidden />
+      </label>
+      <button *ngIf="scanning" (click)="stopCamera()">⛔ Detener</button>
+    </div>
+    <video *ngIf="scanning" id="qr-video" class="qr-video" playsinline muted></video>
+  </section>
+
+  <!-- CHECKBOXES DE INTERCAMBIO -->
+  <section class="qr-section trade-section" *ngIf="showTrade">
+    <h2>Intercambio</h2>
+
+    <!-- yo le doy -->
+    <div class="trade-group" *ngIf="canGiveItems.length">
+      <h3>📌 Yo le doy</h3>
+      <label *ngFor="let item of canGiveItems" class="trade-item">
+        <input type="checkbox" [(ngModel)]="item.checked" />
+        <i [class]="item.flag"></i>
+        <span class="trade-id">{{ item.collectionId }}</span>
+        <span class="trade-label">{{ item.label }}</span>
+      </label>
+    </div>
+
+    <p *ngIf="!canGiveItems.length" class="empty">😐 No tienes repetidos que él necesite</p>
+
+    <!-- él me da -->
+    <div class="trade-group" *ngIf="canReceiveItems.length">
+      <h3>✅ Él me da</h3>
+      <label *ngFor="let item of canReceiveItems" class="trade-item">
+        <input type="checkbox" [(ngModel)]="item.checked" />
+        <i [class]="item.flag"></i>
+        <span class="trade-id">{{ item.collectionId }}</span>
+        <span class="trade-label">{{ item.label }}</span>
+      </label>
+    </div>
+
+    <p *ngIf="!canReceiveItems.length" class="empty">😐 No tiene repetidos que tú necesites</p>
+
+    <button class="btn-finalize" [disabled]="!hasChecked" (click)="finalizeTrade()">✅ Finalizar intercambio</button>
+  </section>
+
+  <!-- QR DE INTERCAMBIO PARA EL OTRO -->
+  <section class="qr-section" *ngIf="tradeQrUrl">
+    <h2>QR para el otro usuario</h2>
+    <p>Que el otro usuario escanee este QR para actualizar su álbum</p>
+    <img [src]="tradeQrUrl" alt="QR intercambio" class="qr-img" />
+  </section>
+</div>

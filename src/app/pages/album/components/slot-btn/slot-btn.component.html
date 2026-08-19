@@ -1,0 +1,15 @@
+<!-- slot-btn.component.html -->
+<button
+  class="slot {{ slotClass }}"
+  [class.slot--filled]="slot.qty > 0"
+  [class.slot--duplicate]="slot.qty > 1"
+  [class.slot--legend]="slot.isLegend"
+  (click)="onAdd()"
+  (contextMenuRemove)="onRemove()"
+  [longPress]="1000"
+  (longPressAdd)="onAdd()"
+  (longPressRemove)="onLongRemove()"
+>
+  <span class="slot__index">{{ slot.label }}</span>
+  <span class="slot__qty" *ngIf="slot.qty > 1">+{{ slot.qty - 1 }}</span>
+</button>

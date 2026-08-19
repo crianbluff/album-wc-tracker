@@ -1,0 +1,26 @@
+:host {
+  display: contents;
+}
+
+.progress-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.progress-badge__label {
+  color: #ffffff;
+  font-size: 2.5rem;
+}
+
+.progress-badge__count {
+  font-family: 'Orbitron', 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.progress-badge__percent {
+  color: lime;
+  font-size: 1.5rem;
+}

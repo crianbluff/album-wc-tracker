@@ -1,0 +1,7 @@
+<!-- progress-badge.component.html -->
+<div class="progress-badge" *ngIf="progress">
+  <span class="progress-badge__label" *ngIf="label">{{ label }}</span>
+  <span class="progress-badge__count">
+    {{ progress.filled }}/{{ progress.total }} (<span class="progress-badge__percent">{{ progress.percent }}%</span>)
+  </span>
+</div>

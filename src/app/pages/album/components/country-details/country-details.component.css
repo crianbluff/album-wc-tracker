@@ -1,0 +1,385 @@
+:host {
+  display: contents;
+}
+
+.country {
+  row-gap: 1rem;
+  display: grid;
+  grid-template-rows: 5rem 1fr;
+}
+
+.country__summary {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  gap: 0.5rem;
+  font-family: 'Roboto', 'Montserrat', sans-serif;
+  font-size: 1.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  border-left: 3px solid var(--color-base-border);
+  transition: color 0.3s ease-in-out;
+
+  &:hover {
+    color: lime;
+  }
+}
+
+.country__summary::before {
+  content: '▶';
+  margin-right: 0.5rem;
+  transition: transform 0.2s ease;
+  color: var(--color-base-border);
+}
+
+details[open] > .country__summary::before {
+  transform: rotate(90deg);
+}
+
+.country__name {
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.fi {
+  font-size: 1.75rem;
+}
+
+.country--mex > .country__summary {
+  border-left-color: var(--country-mex);
+}
+.country--mex > .country__summary::before {
+  color: var(--country-mex);
+}
+
+.country--rsa > .country__summary {
+  border-left-color: var(--country-rsa);
+}
+.country--rsa > .country__summary::before {
+  color: var(--country-rsa);
+}
+
+.country--kor > .country__summary {
+  border-left-color: var(--country-kor);
+}
+.country--kor > .country__summary::before {
+  color: var(--country-kor);
+}
+
+.country--cze > .country__summary {
+  border-left-color: var(--country-cze);
+}
+.country--cze > .country__summary::before {
+  color: var(--country-cze);
+}
+
+.country--can > .country__summary {
+  border-left-color: var(--country-can);
+}
+.country--can > .country__summary::before {
+  color: var(--country-can);
+}
+
+.country--bih > .country__summary {
+  border-left-color: var(--country-bih);
+}
+.country--bih > .country__summary::before {
+  color: var(--country-bih);
+}
+
+.country--qat > .country__summary {
+  border-left-color: var(--country-qat);
+}
+.country--qat > .country__summary::before {
+  color: var(--country-qat);
+}
+
+.country--sui > .country__summary {
+  border-left-color: var(--country-sui);
+}
+.country--sui > .country__summary::before {
+  color: var(--country-sui);
+}
+
+.country--bra > .country__summary {
+  border-left-color: var(--country-bra);
+}
+.country--bra > .country__summary::before {
+  color: var(--country-bra);
+}
+
+.country--mar > .country__summary {
+  border-left-color: var(--country-mar);
+}
+.country--mar > .country__summary::before {
+  color: var(--country-mar);
+}
+
+.country--hai > .country__summary {
+  border-left-color: var(--country-hai);
+}
+.country--hai > .country__summary::before {
+  color: var(--country-hai);
+}
+
+.country--sco > .country__summary {
+  border-left-color: var(--country-sco);
+}
+.country--sco > .country__summary::before {
+  color: var(--country-sco);
+}
+
+.country--usa > .country__summary {
+  border-left-color: var(--country-usa);
+}
+.country--usa > .country__summary::before {
+  color: var(--country-usa);
+}
+
+.country--par > .country__summary {
+  border-left-color: var(--country-par);
+}
+.country--par > .country__summary::before {
+  color: var(--country-par);
+}
+
+.country--aus > .country__summary {
+  border-left-color: var(--country-aus);
+}
+.country--aus > .country__summary::before {
+  color: var(--country-aus);
+}
+
+.country--tur > .country__summary {
+  border-left-color: var(--country-tur);
+}
+.country--tur > .country__summary::before {
+  color: var(--country-tur);
+}
+
+.country--ger > .country__summary {
+  border-left-color: var(--country-ger);
+}
+.country--ger > .country__summary::before {
+  color: var(--country-ger);
+}
+
+.country--cuw > .country__summary {
+  border-left-color: var(--country-cuw);
+}
+.country--cuw > .country__summary::before {
+  color: var(--country-cuw);
+}
+
+.country--civ > .country__summary {
+  border-left-color: var(--country-civ);
+}
+.country--civ > .country__summary::before {
+  color: var(--country-civ);
+}
+
+.country--ecu > .country__summary {
+  border-left-color: var(--country-ecu);
+}
+.country--ecu > .country__summary::before {
+  color: var(--country-ecu);
+}
+
+.country--ned > .country__summary {
+  border-left-color: var(--country-ned);
+}
+.country--ned > .country__summary::before {
+  color: var(--country-ned);
+}
+
+.country--jpn > .country__summary {
+  border-left-color: var(--country-jpn);
+}
+.country--jpn > .country__summary::before {
+  color: var(--country-jpn);
+}
+
+.country--swe > .country__summary {
+  border-left-color: var(--country-swe);
+}
+.country--swe > .country__summary::before {
+  color: var(--country-swe);
+}
+
+.country--tun > .country__summary {
+  border-left-color: var(--country-tun);
+}
+.country--tun > .country__summary::before {
+  color: var(--country-tun);
+}
+
+.country--bel > .country__summary {
+  border-left-color: var(--country-bel);
+}
+.country--bel > .country__summary::before {
+  color: var(--country-bel);
+}
+
+.country--egy > .country__summary {
+  border-left-color: var(--country-egy);
+}
+.country--egy > .country__summary::before {
+  color: var(--country-egy);
+}
+
+.country--irn > .country__summary {
+  border-left-color: var(--country-irn);
+}
+.country--irn > .country__summary::before {
+  color: var(--country-irn);
+}
+
+.country--nzl > .country__summary {
+  border-left-color: var(--country-nzl);
+}
+.country--nzl > .country__summary::before {
+  color: var(--country-nzl);
+}
+
+.country--esp > .country__summary {
+  border-left-color: var(--country-esp);
+}
+.country--esp > .country__summary::before {
+  color: var(--country-esp);
+}
+
+.country--cpv > .country__summary {
+  border-left-color: var(--country-cpv);
+}
+.country--cpv > .country__summary::before {
+  color: var(--country-cpv);
+}
+
+.country--ksa > .country__summary {
+  border-left-color: var(--country-ksa);
+}
+.country--ksa > .country__summary::before {
+  color: var(--country-ksa);
+}
+
+.country--uru > .country__summary {
+  border-left-color: var(--country-uru);
+}
+.country--uru > .country__summary::before {
+  color: var(--country-uru);
+}
+
+.country--fra > .country__summary {
+  border-left-color: var(--country-fra);
+}
+.country--fra > .country__summary::before {
+  color: var(--country-fra);
+}
+
+.country--sen > .country__summary {
+  border-left-color: var(--country-sen);
+}
+.country--sen > .country__summary::before {
+  color: var(--country-sen);
+}
+
+.country--irq > .country__summary {
+  border-left-color: var(--country-irq);
+}
+.country--irq > .country__summary::before {
+  color: var(--country-irq);
+}
+
+.country--nor > .country__summary {
+  border-left-color: var(--country-nor);
+}
+.country--nor > .country__summary::before {
+  color: var(--country-nor);
+}
+
+.country--arg > .country__summary {
+  border-left-color: var(--country-arg);
+}
+.country--arg > .country__summary::before {
+  color: var(--country-arg);
+}
+
+.country--alg > .country__summary {
+  border-left-color: var(--country-alg);
+}
+.country--alg > .country__summary::before {
+  color: var(--country-alg);
+}
+
+.country--aut > .country__summary {
+  border-left-color: var(--country-aut);
+}
+.country--aut > .country__summary::before {
+  color: var(--country-aut);
+}
+
+.country--jor > .country__summary {
+  border-left-color: var(--country-jor);
+}
+.country--jor > .country__summary::before {
+  color: var(--country-jor);
+}
+
+.country--por > .country__summary {
+  border-left-color: var(--country-por);
+}
+.country--por > .country__summary::before {
+  color: var(--country-por);
+}
+
+.country--cod > .country__summary {
+  border-left-color: var(--country-cod);
+}
+.country--cod > .country__summary::before {
+  color: var(--country-cod);
+}
+
+.country--uzb > .country__summary {
+  border-left-color: var(--country-uzb);
+}
+.country--uzb > .country__summary::before {
+  color: var(--country-uzb);
+}
+
+.country--col > .country__summary {
+  border-left-color: var(--country-col);
+}
+.country--col > .country__summary::before {
+  color: var(--country-col);
+}
+
+.country--eng > .country__summary {
+  border-left-color: var(--country-eng);
+}
+.country--eng > .country__summary::before {
+  color: var(--country-eng);
+}
+
+.country--cro > .country__summary {
+  border-left-color: var(--country-cro);
+}
+.country--cro > .country__summary::before {
+  color: var(--country-cro);
+}
+
+.country--gha > .country__summary {
+  border-left-color: var(--country-gha);
+}
+.country--gha > .country__summary::before {
+  color: var(--country-gha);
+}
+
+.country--pan > .country__summary {
+  border-left-color: var(--country-pan);
+}
+.country--pan > .country__summary::before {
+  color: var(--country-pan);
+}

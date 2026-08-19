@@ -1,0 +1,37 @@
+:host {
+  display: contents;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 2rem;
+  gap: 1rem;
+  border-width: 6px;
+  border-style: double;
+  border-color: inherit;
+  corner-shape: squircle;
+  border-radius: 25%;
+}
+
+slot-btn {
+  display: inline-grid;
+  scale: 0;
+  opacity: 0;
+  animation: popIn 0.3s forwards ease-out;
+  animation-delay: calc((sibling-index() - 1) * 50ms);
+}
+
+@keyframes popIn {
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  .slots {
+    padding: 1.75rem;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,37 @@
+<section *ngIf="vm$ | async as vm">
+  <div>
+    <h1 class="white txt-center">
+      <i [class]="vm.countryInfo.id | flagmoji"></i>
+      {{ vm.countryInfo.label.es }}
+      <span *ngIf="vm.countryInfo.groupId !== 'FWC' && vm.countryInfo.groupId !== 'COCA_COLA'"
+        >({{ vm.countryInfo.id }})</span
+      >
+    </h1>
+
+    <h2 class="white txt-center" *ngIf="vm.countryInfo.groupId !== 'FWC' && vm.countryInfo.groupId !== 'COCA_COLA'">
+      <span>Grupo: </span>
+      <span>
+        {{ vm.countryInfo.groupId }}
+      </span>
+    </h2>
+
+    <div class="ctn-slots-country">
+      <span class="white txt-center" *ngFor="let s of vm.countryInfo.slots">
+        {{ s.type }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <h1 class="white txt-center" *ngIf="vm.map.status === 'loading'">Loading...</h1>
+
+  <!-- Error -->
+  <h1 class="danger txt-center" *ngIf="vm.map.status === 'error'">
+    {{ vm.map.error?.message }}
+  </h1>
+
+  <!-- MAP -->
+  <div class="map-wrapper" *ngIf="vm.map.status === 'success'">
+    <div #mapCtn id="map"></div>
+  </div>
+</section>
